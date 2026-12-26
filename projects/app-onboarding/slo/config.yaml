@@ -3,7 +3,7 @@ configs:
     config:
       name: "Monaco Sample Service Availability SLO"
       template: slo.json
-      skip: true
+      skip: false
       parameters:
         targetValue: 99.5
         tags:
