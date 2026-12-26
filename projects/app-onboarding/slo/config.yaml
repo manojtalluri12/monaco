@@ -11,5 +11,4 @@ configs:
           values:
             - "managed_by:monaco"
             - "env:dev"
-    type:
-      slo-v2: {}
+    type: slo-v2
