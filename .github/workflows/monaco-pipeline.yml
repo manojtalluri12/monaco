@@ -1,0 +1,35 @@
+name: Dynatrace Monaco SaaS GitOps
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  monaco-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Latest Monaco v2 CLI
+        run: |
+          curl -sSL "https://github.com/Dynatrace/dynatrace-configuration-as-code/releases/latest/download/monaco-linux-amd64" -o monaco
+          chmod +x monaco
+          sudo mv monaco /usr/local/bin/monaco
+          monaco version
+
+      - name: Validate Configuration (Dry-Run)
+        env:
+          DT_ENV_URL: ${{ secrets.DT_ENV_URL }}
+          DT_PLATFORM_TOKEN: ${{ secrets.DT_PLATFORM_TOKEN }}
+        run: monaco deploy manifest.yaml -e dev --dry-run
+
+      - name: Deploy to Dynatrace SaaS
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          DT_ENV_URL: ${{ secrets.DT_ENV_URL }}
+          DT_PLATFORM_TOKEN: ${{ secrets.DT_PLATFORM_TOKEN }}
+        run: monaco deploy manifest.yaml -e dev

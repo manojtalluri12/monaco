@@ -1,0 +1,13 @@
+configs:
+  - id: monaco-saas-auto-tag
+    config:
+      name: "monaco-saas-auto-tag"
+      template: auto-tag.json
+      parameters:
+        tagName: "monaco_managed"
+        tagValue: "true"
+        owner: "observability-team"
+    type:
+      settings:
+        schema: builtin:tags.auto-tagging
+        scope: environment

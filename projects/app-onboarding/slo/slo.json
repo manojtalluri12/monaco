@@ -1,0 +1,16 @@
+{
+  "name": "{{ .name }}",
+  "description": "Measures successful service requests over 7 days (managed by Monaco)",
+  "tags": {{ .tags }},
+  "criteria": [
+    {
+      "target": {{ .targetValue }},
+      "timeframeFrom": "now-7d",
+      "timeframeTo": "now"
+    }
+  ],
+  "customSli": {
+    "filterSegments": [],
+    "indicator": "timeseries { total=sum(dt.service.request.count), failures=sum(dt.service.request.failure_count) }, by: { dt.entity.service } | fieldsAdd sli=(((total[]-failures[])/total[])*(100)) | fieldsRemove total, failures"
+  }
+}

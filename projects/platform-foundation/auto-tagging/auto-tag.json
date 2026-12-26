@@ -1,0 +1,21 @@
+{
+  "name": "{{ .tagName }}",
+  "description": "Managed via Dynatrace Monaco GitOps (Owner: {{ .owner }})",
+  "rules": [
+    {
+      "type": "ME",
+      "enabled": true,
+      "valueFormat": "{{ .tagValue }}",
+      "valueNormalization": "Leave text as-is",
+      "attributeRule": {
+        "entityType": "HOST",
+        "conditions": [
+          {
+            "key": "HOST_NAME",
+            "operator": "EXISTS"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+configs:
+  - id: monaco-saas-sample-slo
+    config:
+      name: "Monaco Sample Service Availability SLO"
+      template: slo.json
+      skip: true
+      parameters:
+        targetValue: 99.5
+        tags:
+          type: list
+          values:
+            - "managed_by:monaco"
+            - "env:dev"
+    type:
+      slo-v2: {}

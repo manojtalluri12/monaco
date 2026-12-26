@@ -1,0 +1,19 @@
+manifestVersion: 1.0
+
+projects:
+  - name: platform-foundation
+    path: projects/platform-foundation
+  - name: app-onboarding
+    path: projects/app-onboarding
+
+environmentGroups:
+  - name: default
+    environments:
+      - name: dev
+        url:
+          type: environment
+          value: DT_ENV_URL
+        auth:
+          platformToken:
+            type: environment
+            name: DT_PLATFORM_TOKEN

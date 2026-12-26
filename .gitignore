@@ -1,0 +1,9 @@
+# Environment & secret files
+.env
+*.env
+
+# Monaco generated downloads & logs
+download_*/
+.logs/
+monaco.exe
+monaco
