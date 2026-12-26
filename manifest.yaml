@@ -1,8 +1,6 @@
 manifestVersion: 1.0
 
 projects:
-  - name: platform-foundation
-    path: projects/platform-foundation
   - name: app-onboarding
     path: projects/app-onboarding
 
